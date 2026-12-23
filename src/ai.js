@@ -153,7 +153,7 @@ export function aiUpdate(sim, s, dt) {
     if (Math.abs(dy) < 0.12 && a.react <= 0 && s.fireCd <= 0 && !reloading && s.meleeT <= 0 && s.stance === 0) {
       if (s.ammo <= 0) { s.reloadT = w.reload; }
       else {
-        let sig = (s.team === US ? 0.02 * (1 + d / 160) : 0.052 * (0.85 + d / 60)) * sim.diff.sig * (1 + s.suppress * 1.6) * (s.speed > 1 ? 2.6 : 1) * (t.speed > 3 ? 1.35 : 1) * (t.human ? sim.diff.human : 1);
+        let sig = (s.team === US ? 0.02 * (1 + d / 160) : 0.058 * (0.85 + d / 60)) * sim.diff.sig * (1 + s.suppress * 1.6) * (s.speed > 1 ? 2.6 : 1) * (t.speed > 3 ? 1.35 : 1) * (t.human ? sim.diff.human : 1);
         const yaw = s.yaw + dy + gauss() * sig, pitch = wp + gauss() * sig * 0.7, cp = Math.cos(pitch);
         const fx = -Math.sin(yaw) * cp, fy = Math.sin(pitch), fz = -Math.cos(yaw) * cp;
         sim.shot(s.id, s.pos.x + fx * 0.45, s.pos.y + EYE[0] * s.scale - 0.12, s.pos.z + fz * 0.45, fx, fy, fz);
