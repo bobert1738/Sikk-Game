@@ -19,6 +19,12 @@ python3 -m http.server 8000     # or any static file server
 It also works on GitHub Pages: Settings → Pages → deploy from the branch root.
 (Opening `index.html` straight from disk will not work, because browsers block ES modules on `file://`.)
 
+## Install on iPhone
+
+Open the hosted game in Safari, tap **Share → Add to Home Screen**. It gets its own icon, opens full
+screen and, after the first load, single player works offline. (This needs an `https://` address such
+as GitHub Pages.)
+
 ## Modes
 
 - **Single player** – you plus 49 AI squadmates against 50 AI enemies.

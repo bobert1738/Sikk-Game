@@ -228,3 +228,11 @@ window.__wh = {
   get game() { return game; }, pick, startLocal, hostOnline, joinOnline, openSetup,
   step(n = 1, dt = 1 / 30) { for (let i = 0; i < n; i++) game.step(dt); }, render() { game.render(); },
 };
+
+// ---------------- installable app (home screen) ----------------
+if ('serviceWorker' in navigator && !TEST && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+{
+  const standalone = navigator.standalone || matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: fullscreen)').matches;
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  if (ios && !standalone) $('#install').textContent = 'Install on iPhone: tap Share, then "Add to Home Screen". It then opens full screen and works offline.';
+}
