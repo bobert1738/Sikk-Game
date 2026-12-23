@@ -22,8 +22,8 @@ export class Player {
     const vm = new THREE.Group(), L = 1 + this.index;
     const gun = new THREE.Mesh(g.weapon, mat); vm.add(gun);
     const arm = (ex, ey, ez, tx, ty, tz) => { const m = new THREE.Mesh(g.foreArm, mat); m.position.set(ex, ey, ez); _d.set(tx - ex, ty - ey, tz - ez).normalize(); m.quaternion.setFromUnitVectors(DOWN, _d); vm.add(m); return m; };
-    arm(0.13, -0.2, 0.3, 0.005, -0.06, 0.06);
-    this.leftArm = this.s.team === US ? arm(-0.2, -0.22, -0.12, -0.01, -0.05, -0.36) : arm(-0.18, -0.25, -0.02, -0.005, -0.1, -0.2);
+    arm(0.13, this.s.team === US ? -0.2 : -0.3, 0.3, 0.005, this.s.team === US ? -0.06 : -0.13, 0.07);
+    this.leftArm = this.s.team === US ? arm(-0.2, -0.22, -0.12, -0.01, -0.05, -0.36) : arm(-0.2, -0.34, 0.02, -0.01, -0.17, -0.2);
     const fm = new THREE.SpriteMaterial({ map: flashTex(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true, fog: false });
     this.flash = new THREE.Sprite(fm); this.flash.position.set(0, 0.04, this.s.team === US ? -0.9 : -0.55); this.flash.scale.setScalar(0.32); this.flash.visible = false; vm.add(this.flash);
     vm.traverse((o) => { o.layers.set(L); o.frustumCulled = false; });
@@ -145,7 +145,7 @@ export class Player {
       if (!act || !s.alive) { if (m.style.display !== 'none') m.style.display = 'none'; continue; }
       _v.set(o.x, height(o.x, o.z) + 5, o.z); const d = Math.hypot(o.x - s.pos.x, o.z - s.pos.z); _v.project(this.cam);
       if (_v.z > 1 || Math.abs(_v.x) > 1.05) { m.style.display = 'none'; continue; }
-      m.style.display = 'block'; m.style.transform = `translate(${((_v.x * 0.5 + 0.5) * W) | 0}px,${((0.5 - clamp(_v.y, -0.8, 0.86) * 0.5) * H) | 0}px)`;
+      m.style.display = 'block'; m.style.transform = `translate(${((_v.x * 0.5 + 0.5) * W) | 0}px,${(Math.max(62, (0.5 - clamp(_v.y, -0.8, 0.86) * 0.5) * H)) | 0}px)`;
       const txt = LET[o.i] + ' ' + (d | 0) + 'm'; if (m.textContent !== txt) m.textContent = txt;
     }
     // minimap

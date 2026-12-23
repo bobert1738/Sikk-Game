@@ -72,3 +72,9 @@ table{width:100%;border-collapse:collapse;font-size:12px;margin:10px 0;text-alig
 .t-pause{right:50%;margin-right:-60px;top:50px;width:36px;height:36px}.t-score{right:50%;margin-right:24px;top:50px;width:36px;height:36px}
 @media (pointer:coarse){.map{left:auto;right:10px;bottom:auto;top:64px;width:84px;height:84px}.stat{right:auto;left:50%;transform:translateX(-50%);bottom:8px;text-align:center}.hp{margin:0 auto}.feed{top:8px;right:8px;font-size:10px}}
 @media (orientation:portrait) and (pointer:coarse){#menu .panel::after{content:"Rotate your phone sideways for the best view.";display:block;font-size:12px;color:#f0c84a;margin-top:10px}}
+
+/* keep controls clear of the notch and home indicator */
+#touch{padding:0}
+.t-fire{right:calc(26px + env(safe-area-inset-right))}.t-ads{right:calc(122px + env(safe-area-inset-right))}.t-rel{right:calc(128px + env(safe-area-inset-right))}.t-jump{right:calc(34px + env(safe-area-inset-right))}.t-cr{right:calc(100px + env(safe-area-inset-right))}.t-mel{right:calc(186px + env(safe-area-inset-right))}.t-nade{right:calc(190px + env(safe-area-inset-right))}
+.t-stick{left:calc(36px + env(safe-area-inset-left))}
+html,body{overscroll-behavior:none;-webkit-touch-callout:none}

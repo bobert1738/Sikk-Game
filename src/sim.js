@@ -17,7 +17,7 @@ export class Sim {
     this.soldiers = []; for (let i = 0; i < 100; i++) { const s = new Soldier(i); aiInit(s); this.soldiers.push(s); }
     this.bullets = []; this.grenades = []; this.shells = [];
     this.obj = OBJECTIVES.map((o, i) => ({ ...o, i, owner: GER, prog: 0, us: 0, ger: 0 }));
-    this.phase = 0; this.tickets = [420, 330]; this.time = 0; this.over = false; this.winner = -1;
+    this.phase = 0; this.tickets = [450, 300]; this.time = 0; this.over = false; this.winner = -1;
     this.wave = [5, 5]; this.shellT = [4, 7]; this.objT = 0;
     this.out = null;          // event queue when hosting
     this.hooks = {};          // hurt, boom, kill, cap, end, corpse
