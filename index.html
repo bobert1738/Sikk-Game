@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Operation Warhound: Beach Assault</title>
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<script src="vendor/peerjs.min.js" defer></script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud"></div>
+<div id="touch"></div>
+<div id="room"></div>
+<div id="score"></div>
+<div id="grain"></div>
+
+<div id="menu" class="screen on">
+  <div class="panel">
+    <h1>OPERATION WARHOUND</h1>
+    <h3>BEACH ASSAULT · 50 vs 50</h3>
+
+    <section id="m-main" class="on">
+      <button data-go="single">SINGLE PLAYER<small>You, 49 squadmates and 50 enemies</small></button>
+      <button data-go="split">SPLIT-SCREEN<small>Two players on one screen</small></button>
+      <button data-go="online">ONLINE BATTLE<small>Host or join, AI fills every empty slot</small></button>
+      <button data-go="help" class="minor">CONTROLS &amp; SETTINGS</button>
+    </section>
+
+    <section id="m-setup">
+      <h2 id="setup-title">CHOOSE YOUR SIDE</h2>
+      <div class="teams" id="teams1"></div>
+      <div id="p2wrap"><h2>PLAYER 2</h2><div class="teams" id="teams2"></div>
+        <div class="row"><label>Player 1 uses</label><select id="p1dev"><option value="km">Keyboard + mouse</option><option value="pad">Controller</option></select></div>
+        <p class="note" id="padnote"></p></div>
+      <div class="row" id="diffrow"><label>Difficulty</label><select id="diff"><option value="0">Recruit</option><option value="1" selected>Regular</option><option value="2">Veteran</option></select></div>
+      <div id="onl">
+        <div class="row"><label>Callsign</label><input id="pname" maxlength="16" value="Rookie"></div>
+        <div class="row2"><button id="host-pub">HOST PUBLIC</button><button id="host-priv">HOST PRIVATE</button></div>
+        <div class="row"><input id="code" maxlength="5" placeholder="JOIN CODE"><button id="join">JOIN</button></div>
+        <button id="browse" class="minor">FIND PUBLIC BATTLES</button>
+        <div id="list"></div>
+      </div>
+      <button id="start" class="go">DEPLOY</button>
+      <p class="note" id="status"></p>
+      <button data-go="main" class="minor">BACK</button>
+    </section>
+
+    <section id="m-help">
+      <div class="row"><label>Graphics</label><select id="quality"><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option></select></div>
+      <div class="row"><label>Look sensitivity</label><input id="sens" type="range" min="0.3" max="2.5" step="0.1" value="1"></div>
+      <div class="row"><label>Volume</label><input id="vol" type="range" min="0" max="1" step="0.05" value="0.8"></div>
+      <table>
+        <tr><th></th><th>Keyboard</th><th>Controller</th></tr>
+        <tr><td>Move / look</td><td>WASD / mouse</td><td>Left / right stick</td></tr>
+        <tr><td>Fire / aim</td><td>LMB / RMB</td><td>RT / LT</td></tr>
+        <tr><td>Sprint</td><td>Shift</td><td>Click left stick</td></tr>
+        <tr><td>Jump / crouch</td><td>Space / C</td><td>A / B</td></tr>
+        <tr><td>Reload</td><td>R</td><td>X</td></tr>
+        <tr><td>Bayonet / butt</td><td>V or F</td><td>Y or click right stick</td></tr>
+        <tr><td>Grenade</td><td>G</td><td>RB</td></tr>
+        <tr><td>Scoreboard / pause</td><td>Tab / Esc</td><td>Back / Start</td></tr>
+      </table>
+      <p class="note">Phones and tablets get on-screen controls in single player and online.</p>
+      <button data-go="main" class="minor">BACK</button>
+    </section>
+  </div>
+</div>
+
+<div id="pause" class="screen"><div class="panel small"><h1>PAUSED</h1><button id="resume" class="go">RESUME</button><button id="quit" class="minor">ABANDON BATTLE</button></div></div>
+<div id="end" class="screen"><div class="panel small"><h1 id="end-title"></h1><h3 id="end-sub"></h3><div id="end-stats"></div><button id="end-ok" class="go">RETURN TO HQ</button></div></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
